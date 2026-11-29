@@ -1,0 +1,558 @@
+\input la4dm.tex
+\title{Derivative of a multivariable function}
+\subtitle{Extreme values}
+\date{December 1, 2026}
+\begin{document}
+\openingframes{Outline}
+\section{Partial derivative}
+\begin{frame}
+    \frametitle{Partial derivative}
+    \begin{definition}
+        Let $f:\R^n\to \R$. Then for each variable $x_i$ at each point $x^0=\left( x_1^0,x_2^0,\cdots,x_n^0 \right)$ in the 
+        domain of $f$
+        \[
+            \frac{\partial f}{\partial x_i}\left( x^0 \right)=
+            \lim_{h\to 0}\frac{f\left( x_1^0,\cdots,x_i^0+h,\cdots,x_n^0 \right)-f\left( x_1^0,\cdots,x_i^0,\cdots,x_n^0 \right)}{h}
+            \]
+        if this limit exist. Only the $i$th variable changes;
+        the others are treated as constants.
+    \end{definition}
+    Alternative notation:
+    \(
+        D_if\left( x^0 \right)=
+            \frac{\partial f}{\partial x_i}\left( x^0 \right).
+    \)
+    \begin{example}
+        Consider the function $f\left( x,y \right)=3x^2y^2+4xy^3+7y$.
+        Compute $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial y}$.
+    \end{example}
+\end{frame}
+
+\section{Derivative}
+\begin{frame}
+    \frametitle{Derivative of an $\R^n\to\R$ function}
+    The gradient vector points at $x^0$ into the direction in which $F$ increases most rapidly.
+    \begin{definition}[Gradient vector as the derivative object]
+        Consider all of partial derivatives of a function $F:\R^n\to\R$.
+        \[
+            \left( 
+            \frac{\partial F}{\partial x_1}\left( x^0 \right),
+            \frac{\partial F}{\partial x_2}\left( x^0 \right),\cdots,
+            \frac{\partial F}{\partial x_n}\left( x^0 \right)
+            \right)
+        \]
+        We think of this row matrix as a vector of $\R^n$.
+        We write it as $F'\left( x^0 \right)=\nabla F\left( x^0 \right)$
+        and call it the derivate of $F$ or the gradient vector of $F$ at the point $x^0\in\R^n$.
+    \end{definition}
+    \begin{example}
+        Compute the gradient vector of $y^2e^{3x}$ at the point $\left( 0,3 \right)$.
+    \end{example}
+\end{frame}
+
+\begin{frame}
+    \frametitle{$\R^n\to\R^m$ functions}
+    For example, a multiproduct firm which transforms $n$ inputs to $m$ outputs has a production function
+    for each output:
+    \begin{eqnarray*}
+        q_1&=& f_{1}\left( x_1,\cdots,x_n \right)\\
+        q_2&=& f_{2}\left( x_1,\cdots,x_n \right)\\
+        \vdots\\
+        q_m&=& f_{m}\left( x_1,\cdots,x_n \right).
+    \end{eqnarray*}
+    Instead of viewing above system as $m$ functions of $n$ variables, we can view it as a single equation
+    from $\R^n\to\R^m$:
+    \[
+        F\left( x \right)=
+        \left( 
+        f_1\left( x_1,\cdots,x_n \right),\cdots,
+        f_m\left( x_1,\cdots,x_n \right)
+        \right)
+    \]
+    On the other hand for every $F:\R^n\to\R^m$ if $f_i\left( x \right)$ denotes the $i$th component of $F\left( x \right)$ then $F$ is in the form above, 
+    and we can work with $F$ as $m$ pieces of functions of $\R^n\to\R$.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Derivative of an $\R^n\to\R^m$ function}
+    \begin{definition}[The matrix Jacobian as a derivative object]
+        Let $F$ be an $\R^n\to\R^m$ function that is $F=\left( f_1,\ldots,f_m \right)$, where the $i$th coordinate function
+        $f_i$ is an $\R^n\to\R$ function.
+        We write the matrix
+        \[
+            DF\left( x^0 \right)=
+            \begin{pmatrix}
+                \frac{\partial f_1}{\partial x_1}\left( x^0 \right)&
+                \frac{\partial f_1}{\partial x_2}\left( x^0 \right)&
+                \cdots&
+                \frac{\partial f_1}{\partial x_n}\left( x^0 \right)\\
+                \vdots & \vdots &\ddots & \vdots\\
+                \frac{\partial f_m}{\partial x_1}\left( x^0 \right)&
+                \frac{\partial f_m}{\partial x_2}\left( x^0 \right)&
+                \cdots&
+                \frac{\partial f_m}{\partial x_n}\left( x^0 \right)
+            \end{pmatrix}
+        \]
+        and call it the derivative or the Jacobian derivative of $F$ at $x^0\in\R^n$.
+    \end{definition}
+    \begin{example}
+        Consider the pair of the functions
+        \(
+            q_1=6p_1^{-2}p_2^{\frac{3}{2}}y\text{ and }
+            q_2=4p_1p_2^{-1}y^2
+        \)
+        Write the Jacobian!
+    \end{example}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Chain rule}
+    \begin{theorem}
+       Let $F:\R^n\to\R^m$ and $G:\R^s\to\R^n$ be continuously differentiable functions.
+       Let $s^\star\in\R^s$. Consider the composition function
+       \[
+           H=F\circ G:\R^s\to\R^m.
+       \]
+       Then
+       \[
+           DH\left( s^\star \right)=
+           DF\left( G\left( s^{\star} \right) \right)\cdot DG\left( s^{\star} \right).
+           \]
+    \end{theorem}
+    It means that if $x^\star=G\left( s^\star \right)$ then the Jacobian of the composition function at $s^\star$is the same as the matrix product of the Jacobian matrix of the partial derivatives of $F$ at $x^{\star}$ and the Jacobian of the partial derivatives of $G$ at $s^{\star}$.
+    Here $DF\left( x^\star \right)\in\R^{m\times n}$ and $DG\left( s^\star \right)\in\R^{n\times s}$.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Chain rule}
+    \begin{example}
+        Assume $G\left( x,y \right)=\left( x^2+1,y^2 \right)$ and
+        $F\left( u,v \right)=\left( u+v,v^2 \right)$.
+        Compute the Jacobian derivative matrix of $F\left( G\left( x,y \right) \right)$ at the point 
+        $\left( x,y \right)=\left( 1,1 \right)$.
+    \end{example}
+\end{frame}
+
+\section{Higher order derivatives}
+\begin{frame}
+    \frametitle{Second order derivatives}
+    Let $f:\R^n\to\R$. Remember if
+        \[
+            \frac{\partial f}{\partial x_i}\left( x^0 \right)=
+            \lim_{h\to 0}\frac{f\left( x_1^0,\cdots,x_i^0+h,\cdots,x_n^0 \right)-f\left( x_1^0,\cdots,x_i^0,\cdots,x_n^0 \right)}{h}
+        \]
+        exists for each $i$, we say $f$ is differentiable at $x^0\in\R^n$.
+        If these $n$ partial derivative functions are continuous functions, 
+        we say $f$ is continuously differentiable at $x^0$ or it is a $C^1$ function.
+
+        If all the $n$ partial derivative functions themselves differentiable functions, 
+        \[
+            \frac{\partial f}{\partial x_i}:\R^n\to \R
+            \]
+        we can compute their partial derivatives:
+        \[
+            \frac{\partial^2 f}{\partial x_j \partial x_i}=\frac{\partial}{\partial x_j}\left( \frac{\partial f}{\partial x_i} \right)
+            \]
+\end{frame}
+
+\begin{frame}
+    \frametitle{Hessian}
+    Start with a differentiable function $F:\R^n\to\R$. 
+    Remember that the gradient vector at $x^0$ is 
+        \[
+            \left( 
+            \frac{\partial F}{\partial x_1}\left( x^0 \right),
+            \frac{\partial F}{\partial x_2}\left( x^0 \right),\cdots,
+            \frac{\partial F}{\partial x_n}\left( x^0 \right),
+            \right)
+        \]
+    Thus the derivative function is $DF:\R^n\to\R^n$.
+    Realize that the $i$th component of the gradient vector is the $i$th partial derivative.
+    The derivative of $DF$ at a point $x^0$ is the second derivative of $F$.
+    Thus the second derivative of $F$ at $x^0$ is the Jacobian matrix of $DF$ at $x^0$.
+    The second derivative object is an $n\times n$ matrix.
+    The first row includes all of partial derivatives of $\frac{\partial F}{\partial x_1}$,
+    the second row includes all of partial derivatives of $\frac{\partial F}{\partial x_2}$\ldots.
+    Thus the $\left( i,j \right)$th entry is 
+    \[
+        \frac{\partial F}{x_j}\left( \frac{\partial F}{x_i} \right)=
+        \frac{\partial^2 F}{\partial x_j\partial x_i}.
+    \]
+\end{frame}
+
+\begin{frame}
+    \begin{definition}[Hessian matrix]
+    If $f:\R^n\to\R$ is a $C^1$ function 
+    then the Jacobian matrix of the first derivative function $Df$ is called 
+    \emph{Hessian} or Hessian matrix of $f$, or the second derivative object of $f$.
+    $D^2f\left( x^0 \right)$ denotes that matrix.
+    \end{definition}
+    \begin{center}
+    \(
+        D^2f\left( x^0 \right)=
+        \begin{pmatrix}
+            \frac{\partial^2 f}{\partial x_1 \partial x_1} &
+            \frac{\partial^2 f}{\partial x_2 \partial x_1} &
+            \cdots &
+            \frac{\partial^2 f}{\partial x_n \partial x_1} \\
+            \frac{\partial^2 f}{\partial x_1 \partial x_2} &
+            \frac{\partial^2 f}{\partial x_2 \partial x_2} &
+            \cdots &
+            \frac{\partial^2 f}{\partial x_n \partial x_2} \\
+            \vdots & \vdots & \ddots & \vdots \\
+            \frac{\partial^2 f}{\partial x_1 \partial x_n} &
+            \frac{\partial^2 f}{\partial x_2 \partial x_n} &
+            \cdots &
+            \frac{\partial^2 f}{\partial x_n \partial x_n}
+        \end{pmatrix}
+    \)
+    \end{center}
+    \begin{theorem}
+            Suppose that $f$ is a $C^2$ function on an open region $J\subseteq \R^n$.
+            Then, for all $x^0\in\R^n$ and for each pair of indices $i,j$
+            \(
+            \frac{\partial^2 f}{\partial x_i \partial x_j} =
+            \frac{\partial^2 f}{\partial x_j \partial x_i}.
+            \)
+            That is the Hessian is a symmetric matrix.
+    \end{theorem}
+\end{frame}
+
+\section{Extreme values}
+\begin{frame}
+    \frametitle{Maxima and minima}
+    \begin{definition}
+        Let $U\subseteq \R^n$ and $F:U\to \R$ and $x^\star\in U$.
+        The point $x^\star$ is a local max of $F$ on $U$ if there exists $r>0$
+        \[
+            F\left( x^\star \right)\geq F\left( x \right)
+            \]
+            for all $x\in U\cap B\left( x^\star,r \right)$.
+
+            Similarly, the point $x^\star$ is a local min of $F$ on $U$ if there exists $r>0$
+        \[
+            F\left( x^\star \right)\leq F\left( x \right)
+            \]
+            for all $x\in U\cap B\left( x^\star,r \right)$.
+    \end{definition}
+\end{frame}
+
+\begin{frame}
+    \frametitle{First order condition}
+    \begin{theorem}
+        Let $F:U\to R$ be a $C^1$ function on an open set $U\subseteq\R^n$.
+        If $x^\star\in U$ is a local max or local min of $F$ in $U$, then
+        \[
+            DF\left( x^\star \right)=0,
+        \]
+            that is all of partial derivatives
+        \[
+           \frac{\partial F}{\partial x_i}=0\text{ for all }i=1,\cdots,n.
+        \]
+    \end{theorem}
+    A point is called \emph{critical point} if the gradient vector at this point is the zero vector.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Second order condition}
+    \begin{theorem}
+        Let $F:U\to R$ be a $C^2$ function on an open set $U\subseteq\R^n$.
+        Suppose that $x^\star\in U$ is a critical point, that is all of the partial derivatives are zero 
+        at $x^\star$.
+        \begin{enumerate}
+            \item If the Hessian $D^2F\left( x^\star \right)$ is a negative definite matrix,
+                then $x^\star$ is a local max of $F$.
+            \item If the Hessian $D^2F\left( x^\star \right)$ is a positive definite matrix,
+                then $x^\star$ is a local min of $F$.
+            \item If the Hessian is indefinite, then $x^\star$ is neither local max nor a local min of $F$.
+                The point $x^\star$ is called \emph{saddle point}.
+        \end{enumerate}
+    \end{theorem}
+\end{frame}
+\section{Problems}
+\begin{frame}
+Find the gradient vector of the function $\displaystyle f(x,y)=(5x+y)^{5x+y}$ at the point
+$(1,-3)$ 
+\end{frame}
+
+\begin{frame}
+Determine the Hessian of the function $$\displaystyle f(x,y)=\frac{50}{x}+\frac{20}{y}+xy$$
+at points, where the first order partial derivatives are zero. Decide if the Hesse matrix is  positive --, negative
+(semi)definite or indefinite!
+\end{frame}
+
+\begin{frame}
+    Classify the definiteness of the following quadratic form:
+    $
+    5x_1^2-6x_1x_2+x_1x_3.
+    $
+\end{frame}
+
+\begin{frame}
+    Classify the definiteness of the following quadratic form:
+    $
+    x_2^2+4x_1x_2.
+    $
+\end{frame}
+
+\begin{frame}
+    Classify the definiteness of the following quadratic form:
+    $
+    -6x_1x_2+x_1x_3.
+    $
+\end{frame}
+
+\begin{frame}
+Decide if the following quadratic form is positive --, negative (semi)definite or indefinite:\\
+$2x_1^2+2x_2^2+2x_3^2+2x_4^2-4x_1x_2+2x_1x_4+2x_2x_3-4x_3x_4$
+\end{frame}
+\begin{frame}
+Let $f:\R\rightarrow \R^3$ and $g:\R^3\rightarrow \R$ be functions given by the following formulas:
+$$ f(t)=\left[\begin{array}{c} \frac{t^2}{t^2+1}\\ \sqrt{t^2+1} \\ t^2 \end{array}\right]\quad \mbox{and}\quad
+g:\left[\begin{array}{c} x\\ y\\ z \end{array}\right] \rightarrow x^2y\ln z $$
+Determine the derivative of the $g\circ f$ function at $t=1$ point!
+\end{frame}
+\begin{frame}
+Let $f:\R\rightarrow \R^3$ and $g:\R^3\rightarrow \R$ be functions given by the following formulas:
+$$ f(t)=\left[\begin{array}{c} \frac{t^2}{t^2+1}\\ \sqrt{t^2+1} \\ t^2 \end{array}\right]\quad \mbox{and}\quad
+g:\left[\begin{array}{c} x\\ y\\ z \end{array}\right] \rightarrow x^2y\ln z $$
+Determine the derivative of the $f\circ g$ function at $\displaystyle \mathbf{x}=\left[\begin{array}{c}1\\ 1 \\
+e \end{array}\right]$!
+\end{frame}
+\begin{frame}
+Express the following quadratic form as a linear combination of perfect squares:\\
+a) $Q(x,y,z)=x^2+6y^2+7z^2+4xy-2xz+4yz$\\
+b) Give a point $\mathbf{a}$ for which $Q(\mathbf{a})< 0$ and a point $\mathbf{b}$ such that $Q(\mathbf{b})>0$!\\
+c) Find the Hesse-matrix of $Q$
+\end{frame}
+\begin{frame}
+        Given that $G\left( x,y \right)=\left( x^2+1,y^2 \right)$ and $F\left( u,v \right)=\left( u+v,v^2 \right)$
+        compute the general Jacobian derivative matrix of 
+        $G\left( F\left( u,v \right) \right)$, and $F\left( u,v \right)$.
+        Write these matrices when $\left( u,v \right)=\left( 0,1 \right)$.
+\end{frame}
+\begin{frame}
+    Discuss the function
+        \[
+            f\left( x,y,z \right)=
+            \frac{yz+xz+xy}{xyz}+xyz.
+        \]
+\end{frame}
+\begin{frame}
+        A firm uses two inputs to produce a single product.
+        If its production function is $Q=x^{1/4}y^{1/4}$ and if it sells its output for a dollar a unit 
+        and buys each input for $\$4$ dollars a unit, find its profit-maximizing input bundle.
+\end{frame}
+\begin{frame}
+        Dingbat airlines has regular flight between Ypsilanti and Kalamazoo.
+        It can treat business and pleasure travellers.
+        The company is going to discriminate between the business and pleasure travellers, because
+        it notes a demand function of $Q=16-p$ for business travellers and a demand function of $Q=10-p$ for 
+        pleasure travellers.
+        The cost function of Dingbat for all travellers is $C\left( Q \right)=10+Q^2$.
+        How much should Dingbat charge in each market to maximize its profit?
+\end{frame}
+\begin{frame}
+    Find all of the critical points of the function
+        \[
+            f\left( x,y,z \right)=
+            \frac{x}{y}+\frac{y}{z}+\frac{z}{x}.
+        \]
+        Write the Hessian at the critical points, and decide the definitness.
+\end{frame}
+\section{Review Problems}
+
+\begin{frame}
+Let 
+$${\mathbf A}=\left[\begin{array}{cccc}
+7 & 3 & 8 & 1 \\ 
+4 & 1 & 6 & 2 \\ 
+3 & 1 & 4 & 1
+\end{array}\right] \qquad \mbox{and}\qquad {\mathbf b}=\left[ 
+\begin{array}{r}
+-1 \\ 
+3 \\ 
+1
+\end{array}\right] \;. 
+$$
+a) Find the basis factored form of ${\mathbf A}$!\\
+b) Solve the nonhomogeneous system of linear equations ${\mathbf A}{\mathbf x}={\mathbf b}$!\\
+c) What is the degree of freedom of the system?\\
+d) Find the particular solutions, when $x_1=1$!
+\end{frame}
+
+\begin{frame}
+    Find all of the value of paramater $\alpha$
+    if the matrix
+    \[
+    \begin{pmatrix}
+        1&4&\alpha\\
+        2&5&8\\
+        3&6&9
+    \end{pmatrix}
+    \]
+    is singular.
+\end{frame}
+\begin{frame}
+    Discuss the following system of nonhomogeneous linear equations:
+    $$\begin{array}{rcrcrcrcr}
+    \alpha x_1&+& x_2&+&x_3&-&2x_4&=&-1, \\
+    x_1&+&3x_2&-&3x_3&+&2x_4&=&\beta +3, \\
+    x_1&+&2 x_2&-&x_3&&&=&2.
+    \end{array}$$
+\end{frame}
+
+\begin{frame}
+Find the inverse of the matrix:
+$$
+\mathbf{A}=\left[\begin{array}{ccr}
+2&1&-1 \\
+2&2&1\\
+1&2&2 
+\end{array}\right]
+$$
+\end{frame}
+\begin{frame}
+Find the inverse of the matrix:
+$$
+\mathbf{B}=\left[\begin{array}{rrr}
+-1&1&2 \\
+2&1&-1\\
+-1&1&1 
+\end{array}\right]$$
+\end{frame}
+\begin{frame}
+Determine the first order partial derivatives of the following functions:\\
+a) $\displaystyle f(x,y)=x^y$\quad b) $\displaystyle f(x,y)=5xy-ye^{\sqrt{1-x}}$
+\end{frame}
+\begin{frame}
+Determine the first order partial derivatives of the following functions:\\
+c) $\displaystyle f(x,y)=\left(\sqrt{x^2+y^2}\right)^x$\quad d) $\displaystyle f(x,y)=xye^{\sin xy}$
+\end{frame}
+\begin{frame}
+Find all solutions of the subsequent nonhomogeneous linear systems of equations!
+\begin{itemize}
+\item[a)]
+$\displaystyle\begin{array}{rcrcrcrcl}
+-x_{1}&+&5x_{2}&-&12x_{3}&=&-8\\
+-3x_{1}&+&4x_{2}&-&14x_{3}&=&-13\\
+-2x_{1} & &&-&4x_{3}&=&-6\\
+-4x_{1}&-&5x_{2}&+&2x_{3}&=&-7
+\end{array}$
+\item[b)]
+$\displaystyle\begin{array}{rcrcrcrcrcrcl}
+-2x_{1} & &&+&2x_{3}&+&4x_{4}&=&0\\
+5x_{1}&-&3x_{2}&+&x_{3}&-&16x_{4}&=&6\\
+-2x_{1}&+&3x_{2}&-&3x_{3}&+&10x_{4}&=&-5\\
+-4x_{1}&+&5x_{2}&+&2x_{3}&+&18x_{4}&=&-2
+\end{array}$
+\item[c)]
+$\displaystyle\begin{array}{rcrcrcrcl}
+-x_{1}&-&3x_{2}&-&4x_{3}&=&-1\\
+2x_{1}&+&2x_{2}&+&4x_{3}&=&2\\
+&-&2x_{2}&-&2x_{3}&=&0
+\end{array}$
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+Solve the following system of linear equation, find the value of the parameter(s) when the system has no solution,
+respectively when it has unique solution or infinite solution set.
+\[\begin{array}{rcrcrcl}
+\lambda x_1&+&x_2&+&x_3&=&1, \\
+x_1&+&\lambda x_2&+&x_3&=&\lambda, \\
+x_1&+&x_2&+&\lambda x_3&=&\lambda^2.
+\end{array}
+\]
+\end{frame}
+\frame{}
+
+%\closingframes{Thank you for your attention!}
+\end{document}
+
+\begin{frame}
+    \frametitle{
+Solve the following system of linear equation, find the value of the parameter(s) when the system has no solution,
+respectively when it has unique solution or infinite solution set.
+    }
+$\begin{array}{rcrcrcr}
+\alpha x_1&+&\beta x_2&+&2x_3&=&1, \\
+\alpha x_1&+&(2\beta -1)x_2&+&3x_3&=&1, \\
+\alpha x_1&+&\beta x_2&+&(\beta+3)x_3&=&2\beta -1.
+\end{array}
+$
+\end{frame}
+\begin{frame}
+    \frametitle{
+    Discuss the following system of linear equations:
+    }
+    $
+\begin{array}{rcrcrcr}
+\alpha x_1&+&x_2&+&x_3&=&4, \\
+x_1&+&\beta x_2&+&x_3&=&3, \\
+x_1&+&2\beta x_2&+&x_3&=&4.
+\end{array} $
+\end{frame}
+
+\begin{frame}
+    \frametitle{
+    Discuss the following system of linear equations:
+$\begin{array}{rcrcrcr}
+\lambda x_1&+&\mu x_2&+&x_3&=&1, \\
+x_1&+&\lambda \mu x_2&+&x_3&=&\mu, \\
+x_1&+&\mu x_2&+&\lambda x_3&=&1.
+\end{array}
+$
+    }
+\end{frame}
+\begin{frame}
+    \frametitle{
+    Discuss the following system of linear equations:
+$\begin{array}{rcrcrcrcr}
+x_1&&&+&2x_3&+&x_4&=&3\\
+-x_1&+&x_2&+&x_3&+&x_4&=&\beta \\
+3x_1&-&x_2&+&3x_3&+&\alpha x_4&=&4
+\end{array}$}
+\end{frame}
+\begin{frame}
+    \frametitle{\phantom{Empty Page}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{
+    }
+\end{frame}
+\end{document}
+
+\begin{frame}
+    \frametitle{
+Decide if the following quadratic form is positive --, negative (semi)definite or indefinite:\\
+$2x_1^2+2x_2^2+2x_3^2+2x_4^2-4x_1x_2+2x_1x_4+2x_2x_3-4x_3x_4$
+    }
+\end{frame}
+\begin{frame}
+    \frametitle{
+Let $f:\R\rightarrow \R^3$ and $g:\R^3\rightarrow \R$ be functions given by the following formulas:
+$$ f(t)=\left[\begin{array}{c} \frac{t^2}{t^2+1}\\ \sqrt{t^2+1} \\ t^2 \end{array}\right]\quad \mbox{and}\quad
+g:\left[\begin{array}{c} x\\ y\\ z \end{array}\right] \rightarrow x^2y\ln z $$
+Determine the derivative of the $g\circ f$ function at $t=1$ point!
+}
+\end{frame}
+\begin{frame}
+    \frametitle{
+Let $f:\R\rightarrow \R^3$ and $g:\R^3\rightarrow \R$ be functions given by the following formulas:
+$$ f(t)=\left[\begin{array}{c} \frac{t^2}{t^2+1}\\ \sqrt{t^2+1} \\ t^2 \end{array}\right]\quad \mbox{and}\quad
+g:\left[\begin{array}{c} x\\ y\\ z \end{array}\right] \rightarrow x^2y\ln z $$
+Determine the derivative of the $f\circ g$ function at $\displaystyle \mathbf{x}=\left[\begin{array}{c}1\\ 1 \\
+e \end{array}\right]$!
+    }
+\end{frame}
+\begin{frame}
+    \frametitle{
+Express the following quadratic form as a linear combination of perfect squares:\\
+a) $Q(x,y,z)=x^2+6y^2+7z^2+4xy-2xz+4yz$\\
+b) Give a point $\mathbf{a}$ for which $Q(\mathbf{a})< 0$ and a point $\mathbf{b}$ such that $Q(\mathbf{b})>0$!\\
+c) Find the Hesse-matrix of $Q$
+    }
+\end{document}
